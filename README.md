@@ -14,9 +14,9 @@
 
 ---
 
-## Ringkasan Proyek
+## Ringkasan 
 
-Penelitian mini ini bertujuan mengelompokkan kabupaten/kota di Provinsi Jawa Barat berdasarkan kemiripan karakteristik sosial ekonomi. Pengelompokan wilayah dapat membantu memperlihatkan bahwa kabupaten/kota tidak selalu memiliki kondisi dan tantangan pembangunan yang sama. Wilayah dengan karakteristik yang relatif mirip dapat ditempatkan dalam kelompok yang sama sehingga pola perbedaan antarkelompok lebih mudah dipelajari.
+Penelitian ini bertujuan mengelompokkan kabupaten/kota di Provinsi Jawa Barat berdasarkan kemiripan karakteristik sosial ekonomi. Pengelompokan wilayah dapat membantu memperlihatkan bahwa kabupaten/kota tidak selalu memiliki kondisi dan tantangan pembangunan yang sama. Wilayah dengan karakteristik yang relatif mirip dapat ditempatkan dalam kelompok yang sama sehingga pola perbedaan antarkelompok lebih mudah dipelajari.
 
 Analisis menggunakan pendekatan **Hierarchical Clustering** dengan jarak Euclidean dan empat metode *linkage*: **Single, Complete, Average**, dan **Ward (Ward.D2)**. Sebelum menghitung jarak, peubah numerik distandardisasi menggunakan Z-score agar perbedaan skala pengukuran—terutama pada jumlah penduduk—tidak mendominasi perhitungan jarak.
 
@@ -76,7 +76,7 @@ Setelah standardisasi dengan Z-score, setiap peubah memiliki rata-rata mendekati
 
 ### Membandingkan skala sebelum dan sesudah standardisasi
 
-Rata-rata hasil standardisasi mendekati nol dan simpangan bakunya satu. Urutan nilai dalam satu peubah tetap sama, tetapi urutan kedekatan antarnegara bagian dapat berubah karena jarak menggabungkan informasi dari seluruh peubah.
+Rata-rata hasil standardisasi mendekati nol dan simpangan bakunya satu. Urutan nilai dalam satu peubah tetap sama, tetapi urutan kedekatan antarwilayah bagian dapat berubah karena jarak menggabungkan informasi dari seluruh peubah.
 
 # 2. Menghitung jarak antar kab/kota
 
@@ -94,7 +94,7 @@ Matriks jarak merupakan **masukan utama dalam proses pembentukan dendrogram** pa
 
 # 3. Empat metode linkage (cara mengukur kedekatan cluster)
 
-Jarak *Euclidean* mengukur kedekatan antarnegara bagian. Namun, setelah beberapa negara bagian bergabung, kita membutuhkan aturan untuk mengukur jarak antara dua cluster. Aturan tersebut disebut **linkage**.
+Jarak *Euclidean* mengukur kedekatan antarwilayah bagian. Namun, setelah beberapa wilayah bagian bergabung, kita membutuhkan aturan untuk mengukur jarak antara dua cluster. Aturan tersebut disebut **linkage**.
 
 ### Ringkasan perbedaan metode
 
@@ -119,7 +119,7 @@ Jarak *Euclidean* mengukur kedekatan antarnegara bagian. Namun, setelah beberapa
 
 ### Keterangan
 
-- **Daun di bagian bawah** mewakili negara bagian.
+- **Daun di bagian bawah** mewakili kab/kota.
 - **Cabang** menunjukkan observasi atau cluster yang digabungkan.
 - **Titik temu cabang** menunjukkan proses penggabungan.
 - **Height** menunjukkan tingkat ketidakmiripan pada saat dua cluster digabungkan.
