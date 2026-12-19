@@ -61,12 +61,12 @@ Data yang digunakan merupakan hasil pengumpulan dan penggabungan sejumlah variab
 
 | Peubah | Keterangan | Sumber data |
 | --- | --- | --- |
-| `stunt24` | Persentase stunting kab/kota, bersumber dari hasil survei ssgi 2024. | Publikasi ssgi 2024 |
-| `po2026` | persentase penduduk minskin per kab/kota hasil susenas maret 2026 | bps.go.id |
-| `tpt` | Tingkat pengangguran terbuka, sakernas agustus 2025, | bps.go.id |
-| jumlah penduduk | jumlah penduduk 2026 | bps.go.id |
-| Rata rata lama sekolah | Rata rata lama sekolah | bps.go.id |
-| PDRB | Produk Domestik Bruto Kab/Kota | bps.go.id |
+| `stunt24` | Persentase penduduk stunting per kabupaten/kota, hasil Survei Status Gizi Indonesia 2024. | Publikasi ssgi 2024 |
+| `po2026` | Persentase penduduk minskin per kabupaten/kota, hasil Survei Sosial Ekonomi Nasional Maret 2026 | bps.go.id |
+| `tpt` | Tingkat pengangguran terbuka, hasil Survei Ketenagakerjaan Agustus 2025, | bps.go.id |
+| `jumlah penduduk` | Jumlah penduduk tahun 2026 | bps.go.id |
+| `Rata rata lama sekolah` | Rata rata lama sekolah, hasil Survei Sosial Ekonomi Nasional Maret 2026 | bps.go.id |
+| `PDRB` | Produk Domestik Bruto Kab/Kota | bps.go.id |
 
 ### Standardisasi data
 
@@ -98,7 +98,7 @@ Jarak *Euclidean* mengukur kedekatan antarwilayah bagian. Namun, setelah beberap
 
 ### Ringkasan perbedaan metode
 
-| Metode | Kriteria penggabungan | Hal yang perlu diamati |
+| Metode | Kriteria penggabungan | Catatan |
 | --- | --- | --- |
 | Single | Jarak minimum pasangan lintas cluster | Dapat mengalami *chaining* |
 | Complete | Jarak maksimum pasangan lintas cluster | Cenderung membentuk cluster kompak |
@@ -128,7 +128,7 @@ Jarak *Euclidean* mengukur kedekatan antarwilayah bagian. Namun, setelah beberap
 
 Dendrogram menunjukkan struktur penggabungan secara bertingkat. Untuk memperoleh kelompok akhir, kita perlu menentukan jumlah cluster, yaitu (k).
 
-dicoba beberapa nilai k, hasil percobaan menunjukkan dengan k=3 tidak ada cluster yang hanya berisi 1 unit pada metode wald.
+Setelah dicoba beberapa nilai k, hasil percobaan menunjukkan dengan k=3 tidak ada cluster yang hanya berisi 1 unit pada metode wald.
 
 ### Memotong tigacluster
 
