@@ -55,7 +55,7 @@ Evaluasi dilakukan dengan membandingkan nilai rata-rata *silhouette* serta mempe
 
 ---
 
-# Data
+# Data dan Variabel
 
 Data yang digunakan merupakan hasil pengumpulan dan penggabungan sejumlah variabel dari berbagai publikasi statistik BPS yang merepresentasikan karakteristik sosial ekonomi wilayah.
 
@@ -70,7 +70,7 @@ Data yang digunakan merupakan hasil pengumpulan dan penggabungan sejumlah variab
 
 ### Standardisasi data
 
-`jumlah penduduk`memiliki rentang nilai yang relatif besar dibandingkan peubah lain. Jika jarak dihitung langsung dari data asli, peubah dengan skala besar dapat mendominasi perhitungan jarak.
+Peubah `jumlah penduduk` memiliki rentang nilai yang relatif besar dibandingkan peubah lain. Jika jarak dihitung langsung dari data asli, peubah dengan skala besar dapat mendominasi perhitungan jarak.
 
 Setelah standardisasi dengan Z-score, setiap peubah memiliki rata-rata mendekati 0 dan simpangan baku 1. Nilai positif menunjukkan observasi berada di atas rata-rata peubah tersebut, sedangkan nilai negatif menunjukkan nilai di bawah rata-rata.
 
@@ -107,7 +107,7 @@ Jarak *Euclidean* mengukur kedekatan antarwilayah bagian. Namun, setelah beberap
 
 ### Membangun Hierarchical Clustering
 
-### Membuat dendrogram masing-masing metode contoh
+#### Membuat dendrogram masing-masing metode
 
 ![Dendrogram metode Single](assets/figure_01.png)
 
@@ -247,20 +247,3 @@ Dari profil tersebut, dapat dijelaskan bahwa:
 Dengan demikian, hasil pengelompokan memperlihatkan adanya perbedaan karakteristik sosial ekonomi antarwilayah di Jawa Barat. Cluster 1 cenderung memiliki kondisi yang relatif lebih baik pada beberapa indikator sosial, sedangkan Cluster 2 menghadapi tantangan kemiskinan dan Cluster 3 memiliki persoalan relatif lebih tinggi pada indikator stunting. Hasil ini dapat menjadi gambaran awal untuk mengidentifikasi karakteristik wilayah dan mendukung penyusunan kebijakan pembangunan yang lebih sesuai dengan kondisi masing-masing kelompok. Pengelompokan ini dapat menjadi dasar untuk memahami perbedaan kondisi sosial ekonomi serta mendukung perumusan kebijakan pembangunan wilayah yang lebih terarah.
 
 ---
-
-## Catatan Reproduksibilitas
-
-- Kode analisis menggunakan bahasa **R**.
-- Paket yang digunakan dalam analisis antara lain `cluster` dan `dplyr` (serta paket untuk membaca Excel).
-- Pada contoh pemanggilan data, lokasi file telah dibuat relatif menjadi `data/data_sosek.xlsx`. Agar kode dapat dijalankan, letakkan file Excel pada folder `data/` dengan nama tersebut, atau sesuaikan argumen `read_excel()` dengan lokasi file yang tersedia.
-- Gambar dendrogram dan *silhouette plot* yang ditampilkan di README merupakan visualisasi yang diekstrak dari dokumen HTML hasil analisis.
-
-## Identitas
-
-| Keterangan | Informasi |
-| --- | --- |
-| Nama | Yulia Atma Putri |
-| NIM | M0501261027 |
-| Mata kuliah | Pemrograman Statistik |
-| Topik | Hierarchical Clustering kabupaten/kota |
-| Wilayah studi | Provinsi Jawa Barat |
