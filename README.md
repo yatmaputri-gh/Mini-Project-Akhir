@@ -4,7 +4,6 @@
 
 ### Studi Kasus Provinsi Jawa Barat dengan *Hierarchical Clustering*
 
-**Mini Project Pemrograman Statistik**  
 **Yulia Atma Putri · M0501261027**<br>
 **⁠Rifdah Apriliani . M0501261030**<br>
 **Nurul Hikmah Usmanah . M0501261080**
