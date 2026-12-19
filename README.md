@@ -6,6 +6,8 @@
 
 **Mini Project Pemrograman Statistik**  
 **Yulia Atma Putri · M0501261027**
+**⁠Rifdah Apriliani . M0501261030**
+**Nurul Hikmah Usmanah . M0501261080**
 
 <img src="assets/cover-clustering.png" alt="Ilustrasi analisis clustering wilayah, dendrogram, scatterplot, dan heatmap" width="100%">
 
