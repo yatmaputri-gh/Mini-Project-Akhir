@@ -9,6 +9,14 @@
 # Pengelompokan Kabupaten/Kota Berdasarkan Karakteristik Sosial Ekonomi
  
 ### Studi Kasus Provinsi Jawa Barat dengan *Hierarchical Clustering*
+
+<br>
+ 
+![R](https://img.shields.io/badge/Bahasa-R-276DC3?style=flat-square&logo=r&logoColor=white)
+![Metode](https://img.shields.io/badge/Metode-Hierarchical%20Clustering-6f42c1?style=flat-square)
+![Jarak](https://img.shields.io/badge/Jarak-Euclidean-0a7ea4?style=flat-square)
+![Linkage](https://img.shields.io/badge/Linkage-Single%20%7C%20Complete%20%7C%20Average%20%7C%20Ward.D2-0f766e?style=flat-square)
+![Evaluasi](https://img.shields.io/badge/Evaluasi-Silhouette-d97706?style=flat-square)
  
 <br>
 
@@ -61,7 +69,7 @@ Evaluasi dilakukan dengan membandingkan nilai rata-rata *silhouette* serta mempe
 7. Membentuk tiga cluster dan mengevaluasi hasilnya menggunakan *silhouette*.
 8. Menginterpretasikan profil cluster Ward pada skala asli.
 
-# Data
+## Data
 
 Data yang digunakan merupakan hasil pengumpulan dan penggabungan sejumlah variabel dari berbagai publikasi statistik BPS yang merepresentasikan karakteristik sosial ekonomi wilayah.
 
@@ -142,7 +150,7 @@ Jarak *Euclidean* mengukur kedekatan antarnegara bagian. Namun, setelah beberapa
 
 Dendrogram menunjukkan struktur penggabungan secara bertingkat. Untuk memperoleh kelompok akhir, kita perlu menentukan jumlah cluster, yaitu (k).
 
-dicoba beberapa nilai k, hasil percobaan menunjukkan dengan k=3 tidak ada cluster yang hanya berisi 1 unit pada metode wald.
+dicoba beberapa nilai k, hasil percobaan menunjukkan dengan k=3 tidak ada cluster yang hanya berisi 1 unit pada metode ward.
 
 ### Memotong tigacluster
 
@@ -245,6 +253,7 @@ Hasil pengelompokan kabupaten/kota adalah sebagai berikut:
 ### Karakteristik masing-masing cluster
  
 Berdasarkan nilai rata-rata variabel pada skala asli, diperoleh gambaran berikut:
+<img src="assets/cluster-cards.svg" alt="Profil rata-rata tiga cluster" width="100%">
  
 | Variabel | 🔵 Cluster 1 | 🟢 Cluster 2 | 🟠 Cluster 3 |
 | :--- | :---: | :---: | :---: |
