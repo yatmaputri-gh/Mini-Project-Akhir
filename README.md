@@ -69,6 +69,8 @@ Evaluasi dilakukan dengan membandingkan nilai rata-rata *silhouette* serta mempe
 7. Membentuk tiga cluster dan mengevaluasi hasilnya menggunakan *silhouette*.
 8. Menginterpretasikan profil cluster Ward pada skala asli.
 
+<img src="assets/flow.svg" alt="Alur analisis dalam delapan langkah" width="100%">
+
 ## Data
 
 Data yang digunakan merupakan hasil pengumpulan dan penggabungan sejumlah variabel dari berbagai publikasi statistik BPS yang merepresentasikan karakteristik sosial ekonomi wilayah.
