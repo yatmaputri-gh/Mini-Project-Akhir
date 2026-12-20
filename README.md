@@ -77,16 +77,16 @@ Data yang digunakan merupakan hasil pengumpulan dan penggabungan sejumlah variab
 
 | Peubah | Keterangan | Sumber data |
 | --- | --- | --- |
-| `stunt24` | Persentase stunting kab/kota, bersumber dari hasil survei ssgi 2024. | Publikasi ssgi 2024 |
-| `po2026` | persentase penduduk minskin per kab/kota hasil susenas maret 2026 | bps.go.id |
-| `tpt` | Tingkat pengangguran terbuka, sakernas agustus 2025, | bps.go.id |
-| jumlah penduduk | jumlah penduduk 2026 | bps.go.id |
-| Rata rata lama sekolah | Rata rata lama sekolah | bps.go.id |
-| PDRB | Produk Domestik Bruto Kab/Kota | bps.go.id |
+| `stunt24` | Persentase penduduk stunting kab/kota, bersumber dari hasil survei SSGI 2024. | Publikasi SSGI 2024 |
+| `po2026` | Persentase penduduk miskin per kab/kota hasil Susenas maret 2026 | bps.go.id |
+| `tpt` | Tingkat pengangguran terbuka, hasil Sakernas Agustus 2025, | bps.go.id |
+| `jumlah penduduk` | Jumlah Penduduk tahun 2026 | bps.go.id |
+| `Rata rata lama sekolah` | Rata rata lama sekolah | bps.go.id |
+| `PDRB` | Produk Domestik Bruto Kab/Kota | bps.go.id |
 
 ### Standardisasi data
 
-`jumlah penduduk`memiliki rentang nilai yang relatif besar dibandingkan peubah lain. Jika jarak dihitung langsung dari data asli, peubah dengan skala besar dapat mendominasi perhitungan jarak.
+Peubah `jumlah penduduk` memiliki rentang nilai yang relatif besar dibandingkan peubah lain. Jika jarak dihitung langsung dari data asli, peubah dengan skala besar dapat mendominasi perhitungan jarak.
 
 Setelah standardisasi dengan Z-score, setiap peubah memiliki rata-rata mendekati 0 dan simpangan baku 1. Nilai positif menunjukkan observasi berada di atas rata-rata peubah tersebut, sedangkan nilai negatif menunjukkan nilai di bawah rata-rata.
 
