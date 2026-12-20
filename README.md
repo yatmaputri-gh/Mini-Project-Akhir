@@ -222,11 +222,6 @@ Hasil pengelompokan kabupaten/kota adalah sebagai berikut:
 <div align="center">
  
 <img src="assets/cluster-size.svg" alt="Jumlah kabupaten/kota per cluster: 6, 15, 6" width="90%">
- 
-![Cluster 1](https://img.shields.io/badge/CLUSTER_1-6_KABUPATEN%2FKOTA-2563eb?style=for-the-badge)
-![Cluster 2](https://img.shields.io/badge/CLUSTER_2-15_KABUPATEN%2FKOTA-16a34a?style=for-the-badge)
-![Cluster 3](https://img.shields.io/badge/CLUSTER_3-6_KABUPATEN%2FKOTA-ea580c?style=for-the-badge)
- 
 </div>
  
 | 🔵 Cluster 1 | 🟢 Cluster 2 | 🟠 Cluster 3 |
