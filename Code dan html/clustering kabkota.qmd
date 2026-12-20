@@ -1,0 +1,495 @@
+---
+title: "Mini Project Pemrograman Statistik"
+subtitle: "Pengelompokan Kabupaten/Kota Berdasarkan Karakteristik Sosial Ekonomi Menggunakan Metode Hierarchical Clustering: Studi Kasus Provinsi Jawa Barat"
+author: "Yulia Atma Putri_M0501261027,<br>Rifdah Apriliani_M0501261030,<br>Nurul Hikmah Usmanah_M050126108"
+format:
+  html:
+    toc: true
+    toc-title: "Daftar Isi"
+    embed-resources: true
+    theme: cosmo
+execute:
+  warning: false
+  message: false
+editor: visual
+---
+
+```{=html}
+<style>
+/* Atur seluruh teks pada HTML agar berwarna hitam */
+body, h1, h2, h3, h4, h5, h6, p, li, td, th, label, a,
+pre, code, .sourceCode, .cell-output, .cell-output pre,
+.cell-output-stdout, .cell-output-stderr {
+  color: #000000 !important;
+}
+body { background-color: #ffffff !important; }
+pre, code { background-color: #f5f5f5 !important; }
+
+.quarto-title-block {
+  background:#e6f4ea;
+  padding:20px;
+  border-left:7px 
+  solid green;
+  border-radius:10px
+  
+}
+
+.quarto-title-block .title,h1,h2 {color:#174a6e}
+
+.interpretasi {background:#fff8e7;border-left:5px solid #e9c46a;padding:12px 16px;border-radius:6px;margin:14px 0 22px}
+
+</style>
+```
+
+# Data
+
+Data yang digunakan merupakan hasil pengumpulan dan penggabungan sejumlah variabel dari berbagai publikasi statistik BPS yang merepresentasikan karakteristik sosial ekonomi wilayah. Semua data yang digunakan sudah di upload pada github.
+
+| Peubah | Keterangan | Sumber data |
+|:-----------------------|:-----------------------|------------------------|
+| `stunt24` | Persentase stunting kab/kota, bersumber dari hasil Survei Status Gizi Nasional 2024. | Publikasi SSGI 2024 |
+| `po2026` | Persentase penduduk minskin per kab/kota hasil Susenas Maret 2026 | bps.go.id |
+| `tpt` | Tingkat Pengangguran terbuka, Sakernas Agustus 2025, | bps.go.id |
+| `jumlah penduduk` | Jumlah penduduk 2026 | bps.go.id |
+| `Rata rata lama sekolah` | Rata rata lama sekolah | bps.go.id |
+| PDRB | Produk Domestik Bruto Kab/Kota | bps.go.id |
+
+```{r}
+library(cluster)
+
+setwd("C:/Users/ASUS/OneDrive/AA. File S2 Yulia/STA2561. Pemrograman Statistik/Tugas Mini Projec Pempro")
+
+#Data
+library(readxl)
+data_sosek<- read_excel("Data for Pempro/Data_gabung_olah.xlsx", 
+                                 sheet = "Data untuk Pemro (2)")
+
+
+
+# Melihat beberapa baris pertama
+head(data_sosek)
+
+# Memeriksa struktur data
+str(data_sosek)
+
+# Mengubah menjadi Numeric
+data_sosek$tpt <- as.numeric(data_sosek$tpt)
+data_sosek$`jumlah penduduk` <- as.numeric(data_sosek$`jumlah penduduk`)
+data_sosek$`Rata rata lama sekolah` <- as.numeric(data_sosek$`Rata rata lama sekolah`)
+data_sosek$PDRB <- as.numeric(data_sosek$PDRB)
+
+# Statistik deskriptif
+summary(data_sosek)
+
+# Jumlah baris dan kolom
+dim(data_sosek)
+
+# Memeriksa missing value
+colSums(is.na(data_sosek))
+```
+
+### Standardisasi data
+
+Peubah `Jumlah penduduk`memiliki rentang nilai yang relatif besar dibandingkan peubah lain. Jika jarak dihitung langsung dari data asli, peubah dengan skala besar dapat mendominasi perhitungan jarak.
+
+Setelah standardisasi dengan Z-score, setiap peubah memiliki rata-rata mendekati 0 dan simpangan baku 1. Nilai positif menunjukkan observasi berada di atas rata-rata peubah tersebut, sedangkan nilai negatif menunjukkan nilai di bawah rata-rata.
+
+```{r}
+data_sosek <- as.data.frame(data_sosek)
+
+#buat var id kab
+data_sosek$kabupaten <- paste(
+  data_sosek$kdkab,
+  data_sosek$nmkab,
+  sep = " - "
+)
+#membuat row names
+rownames(data_sosek) <- data_sosek$kabupaten
+#data_sosek$kabupaten <- NULL
+data_sosek <- subset(data_sosek, select = -c(kabupaten, kdprov, kdkab, nmkab))
+data_sosek <- na.omit(data_sosek)
+
+#standarisasi
+data_scaled <- scale(data_sosek)
+
+# Melihat hasil standardisasi
+head(round(data_scaled, 3))
+
+# Memeriksa rata-rata setiap peubah
+round(colMeans(data_scaled), 10)
+
+# Memeriksa simpangan baku setiap peubah
+apply(data_scaled, 2, sd)
+```
+
+### Membandingkan skala sebelum dan sesudah standardisasi
+
+```{r}
+ringkasan_skala <- data.frame(
+  Peubah = names(data_sosek),
+  Rerata_asli = colMeans(data_sosek),
+  SD_asli = apply(data_sosek, 2, sd),
+  Rerata_zscore = colMeans(data_scaled),
+  SD_zscore = apply(data_scaled, 2, sd)
+)
+ringkasan_skala
+```
+
+Rata-rata hasil standardisasi mendekati nol dan simpangan bakunya satu. Urutan nilai dalam satu peubah tetap sama, tetapi urutan kedekatan kab/kota bagian dapat berubah karena jarak menggabungkan informasi dari seluruh peubah.
+
+# 2. Menghitung jarak antar kab/kota
+
+Setelah data distandardisasi, langkah berikutnya adalah menghitung jarak antar observasi. Jarak dihitung dengan menggunakan **jarak Euclidean**, yaitu jarak garis lurus antara dua titik dalam ruang empat peubah.
+
+Semakin kecil jarak, semakin mirip kedua observasi berdasarkan empat peubah yang digunakan. Sebaliknya, jarak yang besar menunjukkan keduanya relatif berbeda.
+
+Karena karakteristik tiap wilayah juga bergantung pada tiap provinsi masing masing, maka pembentukan jarak dilakukan pada tiap provinsi.
+
+### Menghitung jarak Euclidean
+
+```{r}
+#tambah 1 variabel untuk grouping 
+data_scaled <- as.data.frame(data_scaled)  
+data_scaled$kode_prov <- substr(   rownames(data_scaled), 1, 2 )  
+
+#grouping dilakukan pada tiap provinsi 
+
+library(dplyr)  
+# Memisahkan data berdasarkan kode provinsi 
+data_per_prov <- split(data_scaled, data_scaled$kode_prov)  
+
+# Menghitung jarak Euclidean setiap provinsi 
+jarak_per_prov <- lapply(data_per_prov, function(df) {      
+  df_num <- df %>% select(where(is.numeric))      
+  dist(df_num, method = "euclidean") })  
+
+#lihat jarak prov 32 
+mat_jarak_32 <- as.matrix(jarak_per_prov[["32"]])  
+
+round(mat_jarak_32, 3) 
+```
+
+Simplifikasi tampilan, yang akan di lihat lebih lanjut adalah hasil pembentukan jarak dan kluster pada provinsi jawa barat.
+
+```{r}
+mat_jarak_32 <- data.frame(mat_jarak_32)
+
+#pasangan kab/kota yang relatif dekat
+which(mat_jarak_32 == min(mat_jarak_32[mat_jarak_32 != 0], na.rm = TRUE), arr.ind = TRUE)
+
+#pasangan kabkota yang relatif jauh
+which(mat_jarak_32 == max(mat_jarak_32[mat_jarak_32 != 0], na.rm = TRUE), arr.ind = TRUE)
+```
+
+Matriks jarak merupakan **masukan utama dalam proses pembentukan dendrogram** pada *Hierarchical Clustering*. Matriks ini memberikan informasi mengenai seberapa dekat atau jauh setiap pasangan observasi. Selanjutnya, algoritma menggunakan informasi tersebut untuk menentukan observasi atau cluster mana yang akan digabungkan terlebih dahulu.
+
+# 3. Empat metode linkage (cara mengukur kedekatan cluster)
+
+Jarak *Euclidean* mengukur kedekatan kab/kota bagian. Namun, setelah beberapa kab/kota bagian bergabung, kita membutuhkan aturan untuk mengukur jarak antara dua cluster. Aturan tersebut disebut **linkage**.
+
+### Ringkasan perbedaan metode
+
+| Metode | Kriteria penggabungan | Hal yang perlu diamati |
+|:-----------------------|:-----------------------|:-----------------------|
+| Single | Jarak minimum pasangan lintas cluster | Dapat mengalami *chaining* |
+| Complete | Jarak maksimum pasangan lintas cluster | Cenderung membentuk cluster kompak |
+| Average | Rata-rata jarak seluruh pasangan lintas cluster | Mempertimbangkan seluruh pasangan |
+| Ward | Kenaikan WSS terkecil | Mengutamakan kekompakan cluster |
+
+### Membangun Hierarchical Clustering
+
+```{r}
+# Menghitung hierarchical clustering per provinsi
+hc_per_prov <- lapply(jarak_per_prov, function(d) {
+  list(
+    Single   = hclust(d, method = "single"),
+    Complete = hclust(d, method = "complete"),
+    Average  = hclust(d, method = "average"),
+    Ward     = hclust(d, method = "ward.D2")
+  )
+})
+
+```
+
+### Membuat dendrogram masing-masing metode contoh
+
+```{r}
+for (m in names(hc_per_prov[["32"]])) {
+  plot(
+    hc_per_prov[["32"]][[m]],
+    hang = -1,
+    cex = 0.65,
+    main = paste("Dendrogram", m, "- Provinsi 32"),
+    xlab = "Kabupaten/Kota",
+    sub = ""
+  )
+}
+```
+
+### Keterangan
+
+- **Daun di bagian bawah** mewakili kab/kota.
+- **Cabang** menunjukkan observasi atau cluster yang digabungkan.
+- **Titik temu cabang** menunjukkan proses penggabungan.
+- **Height** menunjukkan tingkat ketidakmiripan pada saat dua cluster digabungkan.
+
+# 4. Membaca dendogram dan membentuk cluster
+
+Dendrogram menunjukkan struktur penggabungan secara bertingkat. Untuk memperoleh kelompok akhir, kita perlu menentukan jumlah cluster, yaitu (k).
+
+dicoba beberapa nilai k, hasil percobaan menunjukkan dengan k=3 tidak ada cluster yang hanya berisi 1 unit pada metode wald.
+
+### Memotong tiga cluster
+
+```{r}
+k <-3L
+
+anggota_32 <- lapply(hc_per_prov[["32"]], cutree, k = k)
+
+# Menghitung ukuran cluster setiap metode
+ukuran <- sapply(
+  anggota_32,
+  function(x) table(factor(x, levels = seq_len(k)))
+)
+
+ukuran
+```
+
+### Menyusun keanggotaan cluster
+
+```{r}
+tab_anggota_32 <- data.frame(
+  kabupaten = names(anggota_32$Ward),
+  anggota_32
+)
+
+head(tab_anggota_32)
+
+# Contoh: daftar kab dg ward metod
+tab_anggota_32[
+  order(tab_anggota_32$Ward),
+  c("kabupaten", "Ward")
+]
+```
+
+### Menampilkan potongan dendrogram Ward
+
+```{r}
+plot(
+  hc_per_prov[["32"]][["Ward"]],
+  hang = -1,
+  cex = 0.65,
+  main = "Ward.D2: 3 cluster",
+  xlab = "",
+  sub = ""
+)
+
+rect.hclust(
+  hc_per_prov[["32"]][["Ward"]],
+  k = k,
+  border = c(2, 3, 4, 5)
+)
+```
+
+perbedaan hasil pengelompokan dengan keempat metode adalah sebagai berikut:
+
+```{r}
+tab_anggota_32
+```
+
+# 5. Evaluasi cluster menggunakan Silhouette
+
+Ukuran cluster saja belum cukup untuk menilai kualitas hasil pengelompokan. Kita juga perlu memeriksa apakah setiap observasi memang lebih dekat dengan cluster tempatnya berada dibandingkan cluster lain. Interpretasi umum:
+
+- Mendekati **1**: observasi relatif cocok dengan clusternya.
+- Mendekati **0**: observasi berada di sekitar batas dua cluster.
+- Bernilai **negatif**: secara rata-rata observasi lebih dekat ke cluster lain daripada cluster tempatnya berada.
+
+Dalam implementasi R, observasi yang menjadi satu-satunya anggota cluster memperoleh nilai silhouette 0.
+
+### Menghitung silhouette untuk empat metode
+
+```{r}
+# Menghitung silhouette setiap metode linkage
+sil_32 <- lapply(
+  anggota_32,
+  cluster::silhouette,
+  dist = jarak_per_prov[["32"]]
+)
+
+# Menghitung rata-rata silhouette setiap metode
+skor_32 <- vapply(
+  sil_32,
+  function(s) mean(s[, "sil_width"]),
+  numeric(1)
+)
+
+comparison_32 <- data.frame(
+  Linkage = names(skor_32),
+  Silhouette = unname(skor_32)
+)
+
+# Mengurutkan dari silhouette tertinggi
+comparison_32[order(-comparison_32$Silhouette), ]
+```
+
+### Visualisasi silhouette plot
+
+```{r}
+for (m in names(sil_32)) {
+  plot(
+    sil_32[[m]],
+    main = paste("Silhouette", m, "· k =", k),
+    do.n.k = FALSE,
+    do.clus.stat = TRUE,
+    col = 2:5
+  )
+}
+```
+
+### Membandingkan rata-rata silhouette
+
+```{r}
+barplot(
+  skor_32,
+  main = "Rata-rata Silhouette: k = 3",
+  ylab = "Average silhouette width",
+  col = "steelblue"
+)
+```
+
+**Apakah skor silhouette tertinggi otomatis menjadi metode terbaik?** Tidak selalu. Pemilihan metode perlu mempertimbangkan beberapa aspek secara bersamaan, seperti:
+
+- nilai rata-rata silhouette;
+- banyaknya observasi dengan silhouette negatif;
+- keberadaan cluster yang hanya berisi satu observasi;
+- ukuran dan keseimbangan cluster; serta
+- tujuan substantif analisis.
+
+Dengan pertimbangan tersebut, **Ward** dapat dipilih sebagai solusi yang lebih seimbang untuk contoh ini, meskipun skor silhouette tertinggi diperoleh Average.
+
+# 6. Profil cluster *Ward* pada skala asli
+
+Dendrogram dibangun menggunakan data yang sudah distandardisasi. Namun, untuk menjelaskan karakteristik setiap cluster, nilai rata-rata pada skala asli lebih mudah dipahami.
+
+Kita menggunakan Ward dengan `k = 3`sebagai contoh interpretasi.
+
+```{r}
+dat_asli_32 <- data_sosek[
+  substr(rownames(data_sosek), 1, 2) == "32",
+]
+
+# Membentuk 3 cluster Ward
+ward3_32 <- cutree(hc_per_prov[["32"]]$Ward, k = 3L)
+
+# Menghitung profil cluster
+profil_ward_32 <- aggregate(
+  dat_asli_32,
+  by = list(Cluster = ward3_32),
+  FUN = mean
+)
+
+# Menambahkan jumlah anggota cluster
+profil_ward_32$n <- as.integer(
+  table(ward3_32)[as.character(profil_ward_32$Cluster)]
+)
+
+# Mengatur urutan kolom
+profil_ward_32 <- profil_ward_32[
+  ,
+  c("Cluster", "n", names(dat_asli_32))
+]
+
+# Menampilkan hasil
+round(profil_ward_32, 2)
+```
+
+# Kesimpulan
+
+Berdasarkan hasil analisis *Hierarchical Clustering*, sebanyak 27 kabupaten/kota di Provinsi Jawa Barat dikelompokkan menjadi **3 cluster**. Metode *linkage* yang dipilih adalah **Ward (Ward.D2)** karena dinilai memberikan hasil pengelompokan yang paling optimal dan seimbang dibandingkan metode lainnya. Pemilihan Ward juga mempertimbangkan hasil evaluasi *silhouette* dan karakteristik kelompok yang terbentuk.
+
+Hasil pengelompokan kabupaten/kota adalah sebagai berikut:
+
+**Cluster 1 (6 kabupaten/kota):**
+
+- Kabupaten Bogor
+
+- Kabupaten Bandung
+
+- Kabupaten Bekasi
+
+- Kota Bandung
+
+- Kota Bekasi
+
+- Kota Depok
+
+**Cluster 2 (15 kabupaten/kota):**
+
+- Kabupaten Sukabumi
+
+- Kabupaten Cianjur
+
+- Kabupaten Garut
+
+- Kabupaten Tasikmalaya
+
+- Kabupaten Ciamis
+
+- Kabupaten Kuningan
+
+- Kabupaten Cirebon
+
+- Kabupaten Majalengka
+
+- Kabupaten Sumedang
+
+- Kabupaten Indramayu
+
+- Kabupaten Subang
+
+- Kabupaten Purwakarta
+
+- Kabupaten Karawang
+
+- Kabupaten Bandung Barat
+
+- Kabupaten Pangandaran
+
+**Cluster 3 (6 kabupaten/kota):**
+
+- Kota Bogor
+
+- Kota Sukabumi
+
+- Kota Cirebon
+
+- Kota Cimahi
+
+- Kota Tasikmalaya
+
+- Kota Banjar
+
+### **Karakteristik masing-masing cluster**
+
+Berdasarkan nilai rata-rata variabel pada skala asli, diperoleh gambaran berikut:
+
+| Variabel               | Cluster 1 | Cluster 2 | Cluster 3 |
+|------------------------|-----------|-----------|-----------|
+| Jumlah anggota         | 6         | 15        | 6         |
+| Stunting (%)           | 15,70     | 16,36     | 18,94     |
+| Kemiskinan (%)         | 4,17      | 8,51      | 6,47      |
+| TPT (%)                | 7,37      | 5,92      | 7,16      |
+| Jumlah penduduk        | 3.383.343 | 1.830.203 | 568.464   |
+| Rata-rata lama sekolah | 10,79     | 8,07      | 10,32     |
+| PDRB                   | 5,73      | 5,91      | 5,95      |
+
+Dari profil tersebut, dapat dijelaskan bahwa:
+
+- **Cluster 1** memiliki rata-rata jumlah penduduk paling besar, tingkat kemiskinan dan stunting paling rendah, serta rata-rata lama sekolah paling tinggi.
+
+- **Cluster 2** merupakan kelompok dengan anggota terbanyak. Kelompok ini memiliki tingkat kemiskinan paling tinggi, tetapi tingkat pengangguran terbuka paling rendah.
+
+- **Cluster 3** memiliki rata-rata jumlah penduduk paling kecil, tetapi tingkat stunting paling tinggi dibandingkan dua cluster lainnya.
+
+Dengan demikian, hasil pengelompokan memperlihatkan adanya perbedaan karakteristik sosial ekonomi antarwilayah di Jawa Barat. Cluster 1 cenderung memiliki kondisi yang relatif lebih baik pada beberapa indikator sosial, sedangkan Cluster 2 menghadapi tantangan kemiskinan dan Cluster 3 memiliki persoalan relatif lebih tinggi pada indikator stunting. Hasil ini dapat menjadi gambaran awal untuk mengidentifikasi karakteristik wilayah dan mendukung penyusunan kebijakan pembangunan yang lebih sesuai dengan kondisi masing-masing kelompok. Pengelompokan ini dapat menjadi dasar untuk memahami perbedaan kondisi sosial ekonomi serta mendukung perumusan kebijakan pembangunan wilayah yang lebih terarah.
