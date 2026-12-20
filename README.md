@@ -5,7 +5,9 @@
 ### Studi Kasus Provinsi Jawa Barat dengan *Hierarchical Clustering*
 
 **Mini Project Pemrograman Statistik**  
-**Yulia Atma Putri · M0501261027**
+**Yulia Atma Putri · M0501261027** <br>
+**Rifdah Apriliani . M0501261030**<br>
+**⁠Nurul Hikmah Usmanah . M050126108**
 
 <img src="assets/cover-clustering.png" alt="Ilustrasi analisis clustering wilayah, dendrogram, scatterplot, dan heatmap" width="100%">
 
@@ -41,18 +43,6 @@ Evaluasi dilakukan dengan membandingkan nilai rata-rata *silhouette* serta mempe
 7. Membentuk tiga cluster dan mengevaluasi hasilnya menggunakan *silhouette*.
 8. Menginterpretasikan profil cluster Ward pada skala asli.
 
-## Daftar Isi
-
-- [Data dan Variabel](#data)
-- [Standardisasi Data](#standardisasi-data)
-- [Menghitung Jarak Antar Kabupaten/Kota](#2-menghitung-jarak-antar-kabkota)
-- [Empat Metode Linkage](#3-empat-metode-linkage-cara-mengukur-kedekatan-cluster)
-- [Membaca Dendrogram dan Membentuk Cluster](#4-membaca-dendogram-dan-membentuk-cluster)
-- [Evaluasi Cluster dengan Silhouette](#5-evaluasi-cluster-menggunakan-silhouette)
-- [Profil Cluster Ward](#6-profil-cluster-ward-pada-skala-asli)
-- [Kesimpulan](#kesimpulan)
-
----
 
 # Data
 
@@ -247,19 +237,3 @@ Dengan demikian, hasil pengelompokan memperlihatkan adanya perbedaan karakterist
 
 ---
 
-## Catatan Reproduksibilitas
-
-- Kode analisis menggunakan bahasa **R**.
-- Paket yang digunakan dalam analisis antara lain `cluster` dan `dplyr` (serta paket untuk membaca Excel).
-- Pada contoh pemanggilan data, lokasi file telah dibuat relatif menjadi `data/data_sosek.xlsx`. Agar kode dapat dijalankan, letakkan file Excel pada folder `data/` dengan nama tersebut, atau sesuaikan argumen `read_excel()` dengan lokasi file yang tersedia.
-- Gambar dendrogram dan *silhouette plot* yang ditampilkan di README merupakan visualisasi yang diekstrak dari dokumen HTML hasil analisis.
-
-## Identitas
-
-| Keterangan | Informasi |
-| --- | --- |
-| Nama | Yulia Atma Putri |
-| NIM | M0501261027 |
-| Mata kuliah | Pemrograman Statistik |
-| Topik | Hierarchical Clustering kabupaten/kota |
-| Wilayah studi | Provinsi Jawa Barat |
