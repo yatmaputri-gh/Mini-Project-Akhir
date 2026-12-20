@@ -4,10 +4,11 @@
 
 ### Studi Kasus Provinsi Jawa Barat dengan *Hierarchical Clustering*
 
-**Mini Project Pemrograman Statistik**  
-**Yulia Atma Putri · M0501261027** <br>
-**Rifdah Apriliani . M0501261030**<br>
-**⁠Nurul Hikmah Usmanah . M050126108**
+| Nama | NIM |
+| :--- | :--- |
+| Yulia Atma Putri | M0501261027 |
+| Rifdah Apriliani | M0501261030 |
+| Nurul Hikmah Usmanah | M050126108 |
 
 <img src="assets/cover-clustering.png" alt="Ilustrasi analisis clustering wilayah, dendrogram, scatterplot, dan heatmap" width="100%">
 
