@@ -1,8 +1,16 @@
+<a id="top"></a>
+ 
 <div align="center">
-
+ 
+<br>
+ 
+<img src="assets/banner.svg" alt="Mini Project Pemrograman Statistik" width="100%">
+ 
 # Pengelompokan Kabupaten/Kota Berdasarkan Karakteristik Sosial Ekonomi
-
+ 
 ### Studi Kasus Provinsi Jawa Barat dengan *Hierarchical Clustering*
+ 
+<br>
 
 **Disusun oleh**
  
@@ -11,10 +19,18 @@
 **Nurul Hikmah Usmanah** &nbsp;·&nbsp; M050126108
 
 <img src="assets/cover-clustering.png" alt="Ilustrasi analisis clustering wilayah, dendrogram, scatterplot, dan heatmap" width="100%">
-
+<br>
+ 
+[Ringkasan](#ringkasan) &nbsp;•&nbsp; [Tujuan](#tujuan) &nbsp;•&nbsp; [Alur](#alur) &nbsp;•&nbsp; [Data](#data) &nbsp;•&nbsp; [Jarak](#jarak) &nbsp;•&nbsp; [Linkage](#linkage) &nbsp;•&nbsp; [Cluster](#cluster) &nbsp;•&nbsp; [Silhouette](#silhouette) &nbsp;•&nbsp; [Profil](#profil) &nbsp;•&nbsp; [Kesimpulan](#kesimpulan)
+ 
+<br>
+<img src="assets/stats.svg" alt="27 kabupaten/kota, 6 indikator, 4 metode linkage, 3 cluster" width="100%">
+ 
 </div>
-
----
+ 
+<img src="assets/divider.svg" alt="" width="100%">
+ 
+<a id="ringkasan"></a>
 
 ## Ringkasan Proyek
 
@@ -24,6 +40,7 @@ Analisis menggunakan pendekatan **Hierarchical Clustering** dengan jarak Euclide
 
 Evaluasi dilakukan dengan membandingkan nilai rata-rata *silhouette* serta mempertimbangkan bentuk dan keseimbangan kelompok. Untuk interpretasi karakteristik wilayah, hasil Ward dengan tiga cluster diringkas kembali menggunakan nilai rata-rata peubah pada skala aslinya.
 
+> [!NOTE]
 > **Cakupan analisis:** 27 kabupaten/kota di Provinsi Jawa Barat yang masuk dalam data analisis setelah penanganan nilai hilang. Data awal yang ditampilkan pada tahap pemeriksaan berisi 514 kabupaten/kota.
 
 ## Tujuan
@@ -43,7 +60,6 @@ Evaluasi dilakukan dengan membandingkan nilai rata-rata *silhouette* serta mempe
 6. Membentuk dendrogram menggunakan metode Single, Complete, Average, dan Ward.
 7. Membentuk tiga cluster dan mengevaluasi hasilnya menggunakan *silhouette*.
 8. Menginterpretasikan profil cluster Ward pada skala asli.
-
 
 # Data
 
@@ -68,7 +84,7 @@ Setelah standardisasi dengan Z-score, setiap peubah memiliki rata-rata mendekati
 
 Rata-rata hasil standardisasi mendekati nol dan simpangan bakunya satu. Urutan nilai dalam satu peubah tetap sama, tetapi urutan kedekatan antarnegara bagian dapat berubah karena jarak menggabungkan informasi dari seluruh peubah.
 
-# 2. Menghitung jarak antar kab/kota
+## 2. Menghitung jarak antar kab/kota
 
 Setelah data distandardisasi, langkah berikutnya adalah menghitung jarak antarobservasi. Jarak dihitung dengan menggunakan **jarak Euclidean**, yaitu jarak garis lurus antara dua titik dalam ruang empat peubah.
 
@@ -80,9 +96,10 @@ Karena karakteristik tiap wilayah juga bergantung pada tiap provinsi masing masi
 
 Simplifikasi tambilan, yang akan di lihat lebih lanjut adalah hasil pembentukan jarak dan kluster pada provinsi jawa barat.
 
-Matriks jarak merupakan **masukan utama dalam proses pembentukan dendrogram** pada *Hierarchical Clustering*. Matriks ini memberikan informasi mengenai seberapa dekat atau jauh setiap pasangan observasi. Selanjutnya, algoritma menggunakan informasi tersebut untuk menentukan observasi atau cluster mana yang akan digabungkan terlebih dahulu.
+> [!TIP]
+> Matriks jarak merupakan **masukan utama dalam proses pembentukan dendrogram** pada *Hierarchical Clustering*. Matriks ini memberikan informasi mengenai seberapa dekat atau jauh setiap pasangan observasi. Selanjutnya, algoritma menggunakan informasi tersebut untuk menentukan observasi atau cluster mana yang akan digabungkan terlebih dahulu.
 
-# 3. Empat metode linkage (cara mengukur kedekatan cluster)
+## 3. Empat metode linkage (cara mengukur kedekatan cluster)
 
 Jarak *Euclidean* mengukur kedekatan antarnegara bagian. Namun, setelah beberapa negara bagian bergabung, kita membutuhkan aturan untuk mengukur jarak antara dua cluster. Aturan tersebut disebut **linkage**.
 
@@ -90,22 +107,29 @@ Jarak *Euclidean* mengukur kedekatan antarnegara bagian. Namun, setelah beberapa
 
 | Metode | Kriteria penggabungan | Hal yang perlu diamati |
 | --- | --- | --- |
-| Single | Jarak minimum pasangan lintas cluster | Dapat mengalami *chaining* |
-| Complete | Jarak maksimum pasangan lintas cluster | Cenderung membentuk cluster kompak |
-| Average | Rata-rata jarak seluruh pasangan lintas cluster | Mempertimbangkan seluruh pasangan |
-| Ward | Kenaikan WSS terkecil | Mengutamakan kekompakan cluster |
+| **Single** | Jarak minimum pasangan lintas cluster | Dapat mengalami *chaining* |
+| **Complete** | Jarak maksimum pasangan lintas cluster | Cenderung membentuk cluster kompak |
+| **Average** | Rata-rata jarak seluruh pasangan lintas cluster | Mempertimbangkan seluruh pasangan |
+| **Ward** | Kenaikan WSS terkecil | Mengutamakan kekompakan cluster |
 
 ### Membangun Hierarchical Clustering
 
 ### Membuat dendrogram masing-masing metode contoh
-
-![Dendrogram metode Single](assets/figure_01.png)
-
-![Dendrogram metode Complete](assets/figure_02.png)
-
-![Dendrogram metode Average](assets/figure_03.png)
-
-![Dendrogram metode Ward](assets/figure_04.png)
+<details open>
+<summary><b>Dendrogram keempat metode (klik untuk lipat/buka)</b></summary>
+ 
+<table>
+  <tr>
+    <td align="center"><img src="https://img.shields.io/badge/-SINGLE-64748b?style=flat-square"><br><img src="assets/figure_01.png" alt="Dendrogram metode Single"></td>
+    <td align="center"><img src="https://img.shields.io/badge/-COMPLETE-0a7ea4?style=flat-square"><br><img src="assets/figure_02.png" alt="Dendrogram metode Complete"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://img.shields.io/badge/-AVERAGE-d97706?style=flat-square"><br><img src="assets/figure_03.png" alt="Dendrogram metode Average"></td>
+    <td align="center"><img src="https://img.shields.io/badge/-WARD-6f42c1?style=flat-square"><br><img src="assets/figure_04.png" alt="Dendrogram metode Ward"></td>
+  </tr>
+</table>
+ 
+</details>
 
 ### Keterangan
 
@@ -114,7 +138,7 @@ Jarak *Euclidean* mengukur kedekatan antarnegara bagian. Namun, setelah beberapa
 - **Titik temu cabang** menunjukkan proses penggabungan.
 - **Height** menunjukkan tingkat ketidakmiripan pada saat dua cluster digabungkan.
 
-# 4. Membaca dendogram dan membentuk cluster
+## 4. Membaca dendogram dan membentuk cluster
 
 Dendrogram menunjukkan struktur penggabungan secara bertingkat. Untuk memperoleh kelompok akhir, kita perlu menentukan jumlah cluster, yaitu (k).
 
@@ -126,11 +150,15 @@ dicoba beberapa nilai k, hasil percobaan menunjukkan dengan k=3 tidak ada cluste
 
 ### Menampilkan potongan dendrogram Ward
 
-![Dendrogram Ward dengan tiga cluster](assets/figure_05.png)
+<div align="center">
+ 
+<img src="assets/figure_05.png" alt="Dendrogram Ward dengan tiga cluster" width="75%">
+ 
+</div>
+ 
+Perbedaan hasil pengelompokan dengan keempat metode adalah sebagai berikut:
 
-perbedaan hasil pengelompokan dengan keempat metode adalah sebagai berikut:
-
-# 5. Evaluasi cluster menggunakan Silhouette
+## 5. Evaluasi cluster menggunakan Silhouette
 
 Ukuran cluster saja belum cukup untuk menilai kualitas hasil pengelompokan. Kita juga perlu memeriksa apakah setiap observasi memang lebih dekat dengan cluster tempatnya berada dibandingkan cluster lain. Interpretasi umum:
 
@@ -138,23 +166,36 @@ Ukuran cluster saja belum cukup untuk menilai kualitas hasil pengelompokan. Kita
 - Mendekati **0**: observasi berada di sekitar batas dua cluster.
 - Bernilai **negatif**: secara rata-rata observasi lebih dekat ke cluster lain daripada cluster tempatnya berada.
 
-Dalam implementasi R, observasi yang menjadi satu-satunya anggota cluster memperoleh nilai silhouette 0.
+> [!NOTE]
+> Dalam implementasi R, observasi yang menjadi satu-satunya anggota cluster memperoleh nilai silhouette 0.
 
 ### Menghitung silhouette untuk empat metode
 
 ### Visualisasi silhouette plot
 
-![Silhouette metode Single](assets/figure_06.png)
-
-![Silhouette metode Complete](assets/figure_07.png)
-
-![Silhouette metode Average](assets/figure_08.png)
-
-![Silhouette metode Ward](assets/figure_09.png)
+<details open>
+<summary><b>Silhouette plot keempat metode (klik untuk lipat/buka)</b></summary>
+ 
+<table>
+  <tr>
+    <td align="center"><img src="https://img.shields.io/badge/-SINGLE-64748b?style=flat-square"><br><img src="assets/figure_06.png" alt="Silhouette metode Single"></td>
+    <td align="center"><img src="https://img.shields.io/badge/-COMPLETE-0a7ea4?style=flat-square"><br><img src="assets/figure_07.png" alt="Silhouette metode Complete"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://img.shields.io/badge/-AVERAGE-d97706?style=flat-square"><br><img src="assets/figure_08.png" alt="Silhouette metode Average"></td>
+    <td align="center"><img src="https://img.shields.io/badge/-WARD-6f42c1?style=flat-square"><br><img src="assets/figure_09.png" alt="Silhouette metode Ward"></td>
+  </tr>
+</table>
+ 
+</details>
 
 ### Membandingkan rata-rata silhouette
 
-![Perbandingan rata-rata silhouette](assets/figure_10.png)
+<div align="center">
+ 
+<img src="assets/figure_10.png" alt="Perbandingan rata-rata silhouette" width="70%">
+ 
+</div>
 
 **Apakah skor silhouette tertinggi otomatis menjadi metode terbaik?** Tidak selalu. Pemilihan metode perlu mempertimbangkan beberapa aspek secara bersamaan, seperti:
 
@@ -164,7 +205,8 @@ Dalam implementasi R, observasi yang menjadi satu-satunya anggota cluster memper
 - ukuran dan keseimbangan cluster; serta
 - tujuan substantif analisis.
 
-Dengan pertimbangan tersebut, **Ward** dapat dipilih sebagai solusi yang lebih seimbang untuk contoh ini, meskipun skor silhouette tertinggi diperoleh Average.
+> [!IMPORTANT]
+> Dengan pertimbangan tersebut, **Ward** dapat dipilih sebagai solusi yang lebih seimbang untuk contoh ini, meskipun skor silhouette tertinggi diperoleh Average.
 
 # 6. Profil cluster *Ward* pada skala asli
 
@@ -177,49 +219,40 @@ Kita menggunakan Ward dengan `k = 3`sebagai contoh interpretasi.
 Berdasarkan hasil analisis *Hierarchical Clustering*, sebanyak 27 kabupaten/kota di Provinsi Jawa Barat dikelompokkan menjadi **3 cluster**. Metode *linkage* yang dipilih adalah **Ward (Ward.D2)** karena dinilai memberikan hasil pengelompokan yang paling optimal dan seimbang dibandingkan metode lainnya. Pemilihan Ward juga mempertimbangkan hasil evaluasi *silhouette* dan karakteristik kelompok yang terbentuk.
 
 Hasil pengelompokan kabupaten/kota adalah sebagai berikut:
-
-**Cluster 1 (6 kabupaten/kota):**
-
-- Kabupaten Bogor
-- Kabupaten Bandung
-- Kabupaten Bekasi
-- Kota Bandung
-- Kota Bekasi
-- Kota Depok
-
-**Cluster 2 (15 kabupaten/kota):**
-
-- Kabupaten Sukabumi
-- Kabupaten Cianjur
-- Kabupaten Garut
-- Kabupaten Tasikmalaya
-- Kabupaten Ciamis
-- Kabupaten Kuningan
-- Kabupaten Cirebon
-- Kabupaten Majalengka
-- Kabupaten Sumedang
-- Kabupaten Indramayu
-- Kabupaten Subang
-- Kabupaten Purwakarta
-- Kabupaten Karawang
-- Kabupaten Bandung Barat
-- Kabupaten Pangandaran
-
-**Cluster 3 (6 kabupaten/kota):**
-
-- Kota Bogor
-- Kota Sukabumi
-- Kota Cirebon
-- Kota Cimahi
-- Kota Tasikmalaya
-- Kota Banjar
-
-### **Karakteristik masing-masing cluster**
-
+<div align="center">
+ 
+<img src="assets/cluster-size.svg" alt="Jumlah kabupaten/kota per cluster: 6, 15, 6" width="90%">
+ 
+![Cluster 1](https://img.shields.io/badge/CLUSTER_1-6_KABUPATEN%2FKOTA-2563eb?style=for-the-badge)
+![Cluster 2](https://img.shields.io/badge/CLUSTER_2-15_KABUPATEN%2FKOTA-16a34a?style=for-the-badge)
+![Cluster 3](https://img.shields.io/badge/CLUSTER_3-6_KABUPATEN%2FKOTA-ea580c?style=for-the-badge)
+ 
+</div>
+ 
+| 🔵 Cluster 1 | 🟢 Cluster 2 | 🟠 Cluster 3 |
+| :--- | :--- | :--- |
+| Kabupaten Bogor | Kabupaten Sukabumi | Kota Bogor |
+| Kabupaten Bandung | Kabupaten Cianjur | Kota Sukabumi |
+| Kabupaten Bekasi | Kabupaten Garut | Kota Cirebon |
+| Kota Bandung | Kabupaten Tasikmalaya | Kota Cimahi |
+| Kota Bekasi | Kabupaten Ciamis | Kota Tasikmalaya |
+| Kota Depok | Kabupaten Kuningan | Kota Banjar |
+| | Kabupaten Cirebon | |
+| | Kabupaten Majalengka | |
+| | Kabupaten Sumedang | |
+| | Kabupaten Indramayu | |
+| | Kabupaten Subang | |
+| | Kabupaten Purwakarta | |
+| | Kabupaten Karawang | |
+| | Kabupaten Bandung Barat | |
+| | Kabupaten Pangandaran | |
+ 
+### Karakteristik masing-masing cluster
+ 
 Berdasarkan nilai rata-rata variabel pada skala asli, diperoleh gambaran berikut:
-
-| Variabel | Cluster 1 | Cluster 2 | Cluster 3 |
-| --- | --- | --- | --- |
+ 
+| Variabel | 🔵 Cluster 1 | 🟢 Cluster 2 | 🟠 Cluster 3 |
+| :--- | :---: | :---: | :---: |
 | Jumlah anggota | 6 | 15 | 6 |
 | Stunting (%) | 15,70 | 16,36 | 18,94 |
 | Kemiskinan (%) | 4,17 | 8,51 | 6,47 |
@@ -227,14 +260,23 @@ Berdasarkan nilai rata-rata variabel pada skala asli, diperoleh gambaran berikut
 | Jumlah penduduk | 3.383.343 | 1.830.203 | 568.464 |
 | Rata-rata lama sekolah | 10,79 | 8,07 | 10,32 |
 | PDRB | 5,73 | 5,91 | 5,95 |
-
+ 
 Dari profil tersebut, dapat dijelaskan bahwa:
-
-- **Cluster 1** memiliki rata-rata jumlah penduduk paling besar, tingkat kemiskinan dan stunting paling rendah, serta rata-rata lama sekolah paling tinggi.
-- **Cluster 2** merupakan kelompok dengan anggota terbanyak. Kelompok ini memiliki tingkat kemiskinan paling tinggi, tetapi tingkat pengangguran terbuka paling rendah.
-- **Cluster 3** memiliki rata-rata jumlah penduduk paling kecil, tetapi tingkat stunting paling tinggi dibandingkan dua cluster lainnya.
-
-Dengan demikian, hasil pengelompokan memperlihatkan adanya perbedaan karakteristik sosial ekonomi antarwilayah di Jawa Barat. Cluster 1 cenderung memiliki kondisi yang relatif lebih baik pada beberapa indikator sosial, sedangkan Cluster 2 menghadapi tantangan kemiskinan dan Cluster 3 memiliki persoalan relatif lebih tinggi pada indikator stunting. Hasil ini dapat menjadi gambaran awal untuk mengidentifikasi karakteristik wilayah dan mendukung penyusunan kebijakan pembangunan yang lebih sesuai dengan kondisi masing-masing kelompok. Pengelompokan ini dapat menjadi dasar untuk memahami perbedaan kondisi sosial ekonomi serta mendukung perumusan kebijakan pembangunan wilayah yang lebih terarah.
+ 
+- 🔵 **Cluster 1** memiliki rata-rata jumlah penduduk paling besar, tingkat kemiskinan dan stunting paling rendah, serta rata-rata lama sekolah paling tinggi.
+- 🟢 **Cluster 2** merupakan kelompok dengan anggota terbanyak. Kelompok ini memiliki tingkat kemiskinan paling tinggi, tetapi tingkat pengangguran terbuka paling rendah.
+- 🟠 **Cluster 3** memiliki rata-rata jumlah penduduk paling kecil, tetapi tingkat stunting paling tinggi dibandingkan dua cluster lainnya.
+ 
+> [!IMPORTANT]
+> Dengan demikian, hasil pengelompokan memperlihatkan adanya perbedaan karakteristik sosial ekonomi antarwilayah di Jawa Barat. Cluster 1 cenderung memiliki kondisi yang relatif lebih baik pada beberapa indikator sosial, sedangkan Cluster 2 menghadapi tantangan kemiskinan dan Cluster 3 memiliki persoalan relatif lebih tinggi pada indikator stunting. Hasil ini dapat menjadi gambaran awal untuk mengidentifikasi karakteristik wilayah dan mendukung penyusunan kebijakan pembangunan yang lebih sesuai dengan kondisi masing-masing kelompok. Pengelompokan ini dapat menjadi dasar untuk memahami perbedaan kondisi sosial ekonomi serta mendukung perumusan kebijakan pembangunan wilayah yang lebih terarah.
+ 
+<br>
 
 ---
+
+<div align="center">
+ 
+*Mini Project Pemrograman Statistik*
+ 
+</div>
 
